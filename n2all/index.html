@@ -1,0 +1,241 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Exploit nexHEN PS4 (5.05 - 14.02)</title>
+<script>
+      if (window.applicationCache && window.applicationCache.status === 0) {
+        window.location.replace("cache.html");
+      }
+</script>
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #02040a;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.2) 0%, transparent 45%),
+    linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+body.quiet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100vh;
+  padding: 24px;
+}
+
+/* HD Floating Header */
+#Header {
+  position: fixed;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 94%;
+  max-width: 1180px;
+  padding: 18px 28px;
+  text-align: center;
+  background: rgba(10, 15, 28, 0.82);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 30px rgba(139, 92, 246, 0.18);
+  z-index: 20;
+}
+
+#Header h1 {
+  display: block;
+  margin: 0 0 6px;
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #e9d5ff, #c084fc, #38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#Header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* HD Center Status Card */
+.stage-card {
+  width: 92%;
+  max-width: 960px;
+  padding: 54px 36px;
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.86), rgba(6, 10, 20, 0.95));
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  border-top: 2px solid rgba(192, 132, 252, 0.6);
+  border-radius: 28px;
+  box-shadow: 0 35px 90px rgba(0, 0, 0, 0.85), 0 0 50px rgba(139, 92, 246, 0.15);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.spinner {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 4px solid rgba(168, 85, 247, 0.15);
+  border-top-color: #c084fc;
+  border-right-color: #38bdf8;
+  animation: spin 0.9s linear infinite;
+  box-shadow: 0 0 35px rgba(192, 132, 252, 0.35);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+#msgs {
+  position: static !important;
+  margin: 0 !important;
+  font-size: clamp(18px, 2.5vw, 24px) !important;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #f3e8ff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+  word-break: break-word;
+}
+
+#scr, #console, #progress {
+  display: none !important;
+}
+
+/* HD Footer Credit */
+footer {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10, 15, 28, 0.82);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  padding: 10px 28px;
+  border-radius: 999px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
+  z-index: 20;
+}
+
+footer span {
+  color: #c084fc;
+  font-weight: 900;
+  text-shadow: 0 0 16px rgba(192, 132, 252, 0.75);
+}
+</style>
+</head>
+<body class="quiet">
+<div id="Header">
+  <h1>Auto Exploit nexHEN PS4 5.05 &amp; 6.72 &amp; (7.XX - 14.02) FW</h1>
+  <p>PlayStation 4 WebKit &amp; Kernel Exploit Host</p>
+</div>
+
+<div class="stage-card">
+  <div class="spinner" id="loader-ring"></div>
+  <h1 id="msgs">Loading... Please Wait</h1>
+</div>
+
+<div id="progress"></div>
+<pre id="scr" hidden></pre>
+<div id="console" hidden></div>
+
+<footer>Designed by <span>vex0r</span></footer>
+
+<script>
+var uaFull = navigator.userAgent;
+var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+var isPS4 = match !== null;
+var fwVersion = isPS4 ? match[1] : "Unknown";
+var fwNum = parseFloat(fwVersion);
+
+function onScriptError() {
+    var ring = document.getElementById("loader-ring");
+    if (ring) ring.style.display = "none";
+    msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
+}
+
+if (!isPS4) {
+    document.addEventListener("DOMContentLoaded", () => {
+        var ring = document.getElementById("loader-ring");
+        if (ring) ring.style.display = "none";
+        msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 6.72 and 7.00 to 14.02";
+    });
+} else {
+    if (fwNum == 5.05 || fwNum == 5.07) {
+        var script = document.createElement('script');
+        script.src = "505/exploit.js";
+        script.onerror = onScriptError;
+        document.head.appendChild(script);
+    }
+    else if (fwNum === 6.72) {
+        progress.innerHTML = "Loading nexHEN ...";
+        LoadedMSG = "nexHEN Loaded ✔";
+        PLfile = "payload.bin";
+
+        var script = document.createElement('script');
+        script.src = "672.js";
+
+        script.onload = function () {
+            try {
+                jailbreak672();
+            } catch (error) {
+                window.log("Exploit error: " + error, "red");
+            }
+        };
+
+        script.onerror = onScriptError;
+        document.head.appendChild(script);
+    }
+    else if (fwNum >= 7.00 && fwNum <= 8.52) {
+        var script = document.createElement('script');
+        script.type = 'module';
+        script.src = "700/alert.js";
+        script.onerror = onScriptError;
+        document.head.appendChild(script);
+    }
+    else if (fwNum >= 9.00 && fwNum <= 14.02) {
+        var script = document.createElement('script');
+        script.src = "wobkot/main.js";
+        script.onerror = onScriptError;
+        document.head.appendChild(script);
+    }
+}
+</script>
+</body>
+</html>
