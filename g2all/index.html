@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Auto Exploit GoldHEN PS4 (5.05 - 14.02)</title>
+<title>Auto Exploit GoldHEN PS4 (5.05 - 14.05)</title>
 <script>
       if (window.applicationCache && window.applicationCache.status === 0) {
         window.location.replace("cache.html");
@@ -162,7 +162,7 @@ footer span {
 </head>
 <body class="quiet">
 <div id="Header">
-  <h1>Auto Exploit GoldHEN PS4 5.05 &amp; 6.72 &amp; (7.XX - 14.02) FW</h1>
+  <h1>Auto Exploit GoldHEN PS4 5.05 &amp; 6.72 &amp; (7.XX - 14.05) FW</h1>
   <p>PlayStation 4 WebKit &amp; Kernel Exploit Host</p>
 </div>
 
@@ -194,7 +194,7 @@ if (!isPS4) {
     document.addEventListener("DOMContentLoaded", () => {
         var ring = document.getElementById("loader-ring");
         if (ring) ring.style.display = "none";
-        msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 6.72 and 7.00 to 14.02";
+        msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 6.72 and 7.00 to 14.05";
     });
 } else {
     if (fwNum == 5.05 || fwNum == 5.07) {
@@ -234,6 +234,12 @@ if (!isPS4) {
         script.src = "wobkot/main.js";
         script.onerror = onScriptError;
         document.head.appendChild(script);
+    }
+    else if (fwNum === 14.04) {
+        window.location.replace("../1404/index.html");
+    }
+    else if (fwNum === 14.05) {
+        window.location.replace("../1405/index.html");
     }
 }
 </script>
