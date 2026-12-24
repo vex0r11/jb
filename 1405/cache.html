@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" manifest="Cache.manifest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS4 14.05 GoldHEN Cache</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+    margin: 0; width: 100%; height: 100%;
+    background-color: #02040a;
+    background-image:
+        radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(139, 92, 246, 0.22) 0%, transparent 45%);
+    color: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+}
+body { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+#cache-box {
+    width: min(820px, 92vw);
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(6, 10, 20, 0.95));
+    backdrop-filter: blur(28px);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-top: 2px solid rgba(56, 189, 248, 0.6);
+    border-radius: 28px;
+    padding: 48px 36px;
+    text-align: center;
+    box-shadow: 0 35px 90px rgba(0, 0, 0, 0.85);
+}
+h1 {
+    margin: 0 0 6px; font-size: clamp(20px, 3.5vw, 28px); font-weight: 900;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    background: linear-gradient(90deg, #e0f2fe, #38bdf8, #c084fc);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+#subtitle { margin: 0 0 30px; color: #94a3b8; font-size: 13px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; }
+#status { font-size: 1.25rem; font-weight: 800; color: #e0f2fe; margin-bottom: 8px; }
+#detail { min-height: 22px; color: #64748b; font-size: 0.92rem; }
+.bar { width: 100%; height: 20px; margin-top: 24px; background: rgba(2, 6, 23, 0.9); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 999px; overflow: hidden; padding: 3px; }
+#fill { width: 0%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0284c7, #38bdf8, #a855f7); transition: width 0.2s ease-out; }
+#percent { margin-top: 12px; color: #38bdf8; font-size: 1.15rem; font-weight: 900; letter-spacing: 0.1em; }
+#back { margin-top: 28px; display: inline-block; padding: 13px 28px; border-radius: 14px; border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(2, 132, 199, 0.25); color: #e0f2fe; font-size: 0.95rem; font-weight: 800; text-transform: uppercase; text-decoration: none; }
+footer {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    background: rgba(10, 15, 28, 0.82); border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 10px 28px; border-radius: 999px; color: #94a3b8; font-size: 13px; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase;
+}
+footer span { color: #38bdf8; font-weight: 900; }
+</style>
+</head>
+<body>
+<div id="cache-box">
+    <h1>Afterglow-AfUnix 14.05</h1>
+    <p id="subtitle">Offline System Cache</p>
+    <div id="status">Preparing cache...</div>
+    <div id="detail"></div>
+    <div class="bar"><div id="fill"></div></div>
+    <div id="percent">0%</div>
+    <a id="back" href="index.html">Back to Home</a>
+</div>
+<footer>Designed by <span>vex0r</span></footer>
+<script>
+(function(){
+    var app = window.applicationCache;
+    var fill = document.getElementById("fill");
+    var percent = document.getElementById("percent");
+    var status = document.getElementById("status");
+    var detail = document.getElementById("detail");
+    var finished = false;
+    function setProgress(p, msg, info) {
+        p = Math.max(0, Math.min(100, p));
+        fill.style.width = p + "%";
+        percent.textContent = p + "%";
+        status.textContent = msg;
+        detail.textContent = info || "";
+    }
+    function finish(msg, info) {
+        if (finished) return;
+        finished = true;
+        setProgress(100, msg, info || "Opening PS4 14.05...");
+        window.setTimeout(function(){ window.location.replace("index.html"); }, 650);
+    }
+    if (!app) { setProgress(0, "Application Cache unavailable", "Browser does not support offline cache."); return; }
+    app.addEventListener("checking", function(){ setProgress(0, "Checking cache...", "Checking manifest version"); }, false);
+    app.addEventListener("downloading", function(){ setProgress(0, "Caching files...", "Downloading PS4 14.05 host files"); }, false);
+    app.addEventListener("progress", function(e){
+        var total = e.total || 0, loaded = e.loaded || 0;
+        var p = total ? Math.floor((loaded / total) * 100) : 0;
+        setProgress(p, "Caching: " + p + "%", loaded + " / " + total + " resources");
+    }, false);
+    app.addEventListener("cached", function(){ finish("Cache complete — 100%", "All files are cached"); }, false);
+    app.addEventListener("updateready", function(){ try { app.swapCache(); } catch (e) {} finish("Cache update complete — 100%", "New version ready"); }, false);
+    app.addEventListener("noupdate", function(){ finish("Cache is up to date — 100%", "No new version available"); }, false);
+    app.addEventListener("error", function(){
+        if (app.status !== app.UNCACHED) finish("Using existing cache", "Continuing with saved version");
+        else setProgress(0, "Cache download failed", "Check connection and reload");
+    }, false);
+    if (app.status === app.IDLE) finish("Cache is ready — 100%", "Using saved host files");
+    else if (app.status === app.UPDATEREADY) { try { app.swapCache(); } catch (e) {} finish("Cache update complete — 100%", "New version ready"); }
+})();
+</script>
+</body>
+</html>
