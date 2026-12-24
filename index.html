@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PS4 (5.05 - 14.04) Host</title>
+<title>PS4 (5.05 - 14.05) Host</title>
 <style>
 *, *::before, *::after {
   box-sizing: border-box;
@@ -126,6 +126,7 @@ button:hover {
   align-items: center;
   gap: 14px;
   width: 100%;
+  max-width: 900px;
   margin: 10px auto 24px;
 }
 
@@ -218,7 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('mouseout', (event) => {
     const item = event.target.closest('[data-description]');
     if (item && !item.contains(event.relatedTarget)) {
-      document.getElementById('msgs2').textContent = 'PS4 Menu (5.05 - 14.04)';
+      document.getElementById('msgs2').textContent = 'PS4 Menu (5.05 - 14.05)';
     }
   });
 });
@@ -228,23 +229,17 @@ document.addEventListener('DOMContentLoaded', () => {
 <span id="date"></span>
 <span id="clock"></span>
 
-<h1 class="page-title">PS4 (5.05 - 14.04) Host</h1>
-<div id="msgs2">PS4 Menu (5.05 - 14.04)</div>
+<h1 class="page-title">PS4 (5.05 - 14.05) Host</h1>
+<div id="msgs2">PS4 Menu (5.05 - 14.05)</div>
 
 <div id="ps4-interface" class="ps4-interface">
   <div id="main-menu" class="host-menu">
-    <div class="section-title">Multi-Firmware Exploits (5.05 - 14.04)</div>
+    <div class="section-title">Multi-Firmware Exploits (5.05 - 14.05)</div>
     <div class="wobkot-row">
       <a href="wobkot/index.html" class="host-link" data-description="Wobkot PS4 Host for 5.05 - 14.02 firmware">
         <button class="host-button" style="color:#4ade80">
           <b>Wobkot</b>
           <small style="color:#bbf7d0">PS4: 9.00–14.02 GoldHEN</small>
-        </button>
-      </a>
-      <a href="1404/index.html" class="host-link" data-description="Afterglow-AfUnix PS4 Host for 14.04 firmware">
-        <button class="host-button" style="color:#facc15">
-          <b>Afterglow-AfUnix</b>
-          <small style="color:#fef08a">PS4: 14.04 GoldHEN</small>
         </button>
       </a>
       <a href="wobkotn/index.html" class="host-link" data-description="Wobkotn PS4 Host for 5.05 - 14.02 firmware">
@@ -253,20 +248,32 @@ document.addEventListener('DOMContentLoaded', () => {
           <small style="color:#ddd6fe">PS4: 9.00–14.02 nexHEN</small>
         </button>
       </a>
-    </div>
-
-    <div class="section-title">Auto Exploit (5.05 - 14.04)</div>
-    <div class="other-tools">
-      <a href="g2all/index.html" class="host-link" data-description="Auto Exploit GoldHEN PS4 5.05 - 14.04 FW Pro">
-        <button class="host-button" style="color:#facc15;">
-          <b>G2AllPro</b>
-          <small style="color:#fef08a;">PS4: 5.05–14.04 GoldHEN</small>
+      <a href="1404/index.html" class="host-link" data-description="Afterglow-AfUnix PS4 Host for 14.04 firmware">
+        <button class="host-button" style="color:#facc15">
+          <b>Afterglow-AfUnix</b>
+          <small style="color:#fef08a">PS4: 14.04 GoldHEN</small>
         </button>
       </a>
-      <a href="n2all/index.html" class="host-link" data-description="Auto Exploit nexHEN PS4 5.05 - 14.04 FW Pro">
+      <a href="1405/index.html" class="host-link" data-description="Afterglow-AfUnix PS4 Host for 14.05 firmware">
+        <button class="host-button" style="color:#38bdf8">
+          <b>Afterglow-AfUnix 14.05</b>
+          <small style="color:#bae6fd">PS4: 14.05 GoldHEN</small>
+        </button>
+      </a>
+    </div>
+
+    <div class="section-title">Auto Exploit (5.05 - 14.05)</div>
+    <div class="other-tools">
+      <a href="g2all/index.html" class="host-link" data-description="Auto Exploit GoldHEN PS4 5.05 - 14.05 FW Pro">
+        <button class="host-button" style="color:#facc15;">
+          <b>G2AllPro</b>
+          <small style="color:#fef08a;">PS4: 5.05–14.05 GoldHEN</small>
+        </button>
+      </a>
+      <a href="n2all/index.html" class="host-link" data-description="Auto Exploit nexHEN PS4 5.05 - 14.05 FW Pro">
         <button class="host-button" style="color:#a78bfa;">
           <b>N2AllPro</b>
-          <small style="color:#ddd6fe;">PS4: 5.05–14.04 nexHEN</small>
+          <small style="color:#ddd6fe;">PS4: 5.05–14.05 nexHEN</small>
         </button>
       </a>
     </div>
@@ -279,4 +286,3 @@ document.addEventListener('DOMContentLoaded', () => {
 </div>
 </body>
 </html>
-
