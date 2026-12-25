@@ -15,8 +15,11 @@ body {
   position: relative;
   min-height: 100vh;
   padding: 80px 24px 32px;
+  display: -webkit-flex;
   display: flex;
+  -webkit-flex-direction: column;
   flex-direction: column;
+  -webkit-align-items: center;
   align-items: center;
   background-color: #030712;
   background-image:
@@ -29,7 +32,8 @@ body {
 #clock, #date {
   position: fixed;
   top: 20px;
-  background: rgba(15, 23, 42, 0.8);
+  background: rgba(15, 23, 42, 0.92);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(56, 189, 248, 0.25);
   padding: 8px 18px;
@@ -48,6 +52,8 @@ body {
   text-align: center;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: #38bdf8;
+  background: -webkit-linear-gradient(left, #e0f2fe, #38bdf8, #c084fc);
   background: linear-gradient(90deg, #e0f2fe, #38bdf8, #c084fc);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -60,7 +66,7 @@ body {
   max-width: 900px;
   margin: 0 auto 24px;
   padding: 10px 20px;
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(15, 23, 42, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   font-size: 16px;
@@ -77,25 +83,30 @@ button {
   text-align: center;
   padding: 14px 22px;
   margin: 8px;
-  background: rgba(15, 23, 42, 0.85);
+  background: rgba(15, 23, 42, 0.92);
+  -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   color: #f8fafc;
   font-family: inherit;
   font-size: 18px;
   cursor: pointer;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  -webkit-transition: all 0.25s ease;
   transition: all 0.25s ease;
 }
 
-button:hover {
+button:hover, button:focus {
+  -webkit-transform: translateY(-3px);
   transform: translateY(-3px);
   border-color: #38bdf8;
-  background: rgba(30, 41, 59, 0.95);
+  background: rgba(30, 41, 59, 0.98);
   box-shadow: 0 15px 35px rgba(56, 189, 248, 0.25);
+  outline: none;
 }
 
 .host-link {
   text-decoration: none;
+  display: inline-block;
 }
 
 .ps4-interface {
@@ -120,11 +131,14 @@ button:hover {
 }
 
 .wobkot-row, .other-tools {
+  display: -webkit-flex;
   display: flex;
+  -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
+  -webkit-justify-content: center;
   justify-content: center;
+  -webkit-align-items: center;
   align-items: center;
-  gap: 14px;
   width: 100%;
   max-width: 900px;
   margin: 10px auto 24px;
@@ -133,6 +147,7 @@ button:hover {
 .wobkot-row button, .other-tools button {
   width: 340px;
   min-height: 105px;
+  margin: 8px;
   font-size: 26px;
 }
 
@@ -145,10 +160,11 @@ button:hover {
 
 .vexor-mod-btn {
   border: 1px solid rgba(192, 132, 252, 0.6) !important;
-  background: linear-gradient(135deg, rgba(88, 28, 135, 0.85), rgba(30, 27, 75, 0.9)) !important;
+  background: -webkit-linear-gradient(135deg, rgba(88, 28, 135, 0.92), rgba(30, 27, 75, 0.95)) !important;
+  background: linear-gradient(135deg, rgba(88, 28, 135, 0.92), rgba(30, 27, 75, 0.95)) !important;
 }
 
-.vexor-mod-btn:hover {
+.vexor-mod-btn:hover, .vexor-mod-btn:focus {
   border-color: #e879f9 !important;
   box-shadow: 0 15px 35px rgba(192, 132, 252, 0.35) !important;
 }
@@ -156,15 +172,14 @@ button:hover {
 .content {
   width: 90%;
   max-width: 900px;
-  margin: auto auto 0;
-  background: rgba(15, 23, 42, 0.75);
+  margin: 40px auto 0;
+  background: rgba(15, 23, 42, 0.9);
   border: 1px solid rgba(56, 189, 248, 0.2);
   color: #cbd5e1;
   font-size: 15px;
   text-align: center;
   border-radius: 999px;
   padding: 14px 24px;
-  margin-top: 40px;
 }
 
 .yellow {
@@ -185,59 +200,91 @@ button:hover {
 }
 </style>
 <script>
+var defaultStatusMsg = 'PS4 Menu (5.05 - 14.05)';
+
+function detectPS4Firmware() {
+  var ua = navigator.userAgent || '';
+  var match = ua.match(/PlayStation 4\/([0-9]+\.[0-9]+)/i);
+  if (match && match[1]) {
+    defaultStatusMsg = 'PS4 Firmware Detected: ' + match[1] + ' | Ready';
+  }
+  var statusEl = document.getElementById('msgs2');
+  if (statusEl) {
+    statusEl.textContent = defaultStatusMsg;
+  }
+}
+
 function showDate() {
-  const d = new Date(), p = n => String(n).padStart(2, '0');
+  var d = new Date();
+  var p = function(n) { return (n < 10 ? '0' : '') + n; };
   document.getElementById('date').textContent = p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear();
   document.getElementById('clock').textContent = p(d.getHours()) + ':' + p(d.getMinutes());
 }
 
 // Dërgon skedarin .bin direkt në GoldHEN BinLoader Server (127.0.0.1:9090) nga shfletuesi i PS4-së
 function sendBinPayload(fileName, title) {
-  const statusEl = document.getElementById('msgs2');
+  var statusEl = document.getElementById('msgs2');
   statusEl.style.color = '#c084fc';
   statusEl.textContent = 'Loading ' + title + '...';
 
-  fetch(fileName)
-    .then(response => {
-      if (!response.ok) throw new Error('Payload file not found');
-      return response.arrayBuffer();
-    })
-    .then(buffer => {
-      const xhr = new XMLHttpRequest();
-      xhr.open('POST', 'http://127.0.0.1:9090', true);
-      xhr.onload = function() {
+  var getReq = new XMLHttpRequest();
+  getReq.open('GET', fileName, true);
+  getReq.responseType = 'arraybuffer';
+
+  getReq.onload = function() {
+    if (getReq.status === 200 || getReq.status === 0) {
+      var buffer = getReq.response;
+      if (!buffer || buffer.byteLength === 0) {
+        statusEl.style.color = '#f87171';
+        statusEl.textContent = 'Error: Payload file is empty!';
+        return;
+      }
+
+      var postReq = new XMLHttpRequest();
+      postReq.open('POST', 'http://127.0.0.1:9090', true);
+      postReq.onload = function() {
         statusEl.style.color = '#4ade80';
         statusEl.textContent = title + ' Loaded! Return to GTA V & press R1 + Square';
       };
-      xhr.onerror = function() {
+      postReq.onerror = function() {
         statusEl.style.color = '#f87171';
         statusEl.textContent = 'Error: Enable BinLoader Server (Port 9090) in GoldHEN Settings!';
       };
-      xhr.send(buffer);
-    })
-    .catch(err => {
+      postReq.send(buffer);
+    } else {
       statusEl.style.color = '#f87171';
-      statusEl.textContent = 'Error: ' + err.message;
-    });
+      statusEl.textContent = 'Error: Payload file not found (' + getReq.status + ')';
+    }
+  };
+
+  getReq.onerror = function() {
+    statusEl.style.color = '#f87171';
+    statusEl.textContent = 'Error: Could not load ' + fileName;
+  };
+
+  getReq.send();
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', function() {
+  detectPS4Firmware();
   showDate();
   setInterval(showDate, 1000);
 
-  document.addEventListener('mouseover', (event) => {
-    const item = event.target.closest('[data-description]');
+  document.addEventListener('mouseover', function(event) {
+    var item = event.target.closest ? event.target.closest('[data-description]') : null;
     if (item) {
-      document.getElementById('msgs2').style.color = '#cbd5e1';
-      document.getElementById('msgs2').textContent = item.dataset.description;
+      var statusEl = document.getElementById('msgs2');
+      statusEl.style.color = '#cbd5e1';
+      statusEl.textContent = item.getAttribute('data-description');
     }
   });
 
-  document.addEventListener('mouseout', (event) => {
-    const item = event.target.closest('[data-description]');
+  document.addEventListener('mouseout', function(event) {
+    var item = event.target.closest ? event.target.closest('[data-description]') : null;
     if (item && !item.contains(event.relatedTarget)) {
-      document.getElementById('msgs2').style.color = '#cbd5e1';
-      document.getElementById('msgs2').textContent = 'PS4 Menu (5.05 - 14.05)';
+      var statusEl = document.getElementById('msgs2');
+      statusEl.style.color = '#cbd5e1';
+      statusEl.textContent = defaultStatusMsg;
     }
   });
 });
@@ -296,18 +343,15 @@ document.addEventListener('DOMContentLoaded', () => {
       </a>
     </div>
 
-    <div class="section-title">GTA5 Mod Menu</div>
+       <div class="section-title">GTA5 Mod Menu</div>
     <div class="other-tools">
-      <button class="host-button vexor-mod-btn" style="color:#f0abfc;"
-        data-description="GTA5 Mod Menu (Created by VEX0R) - 359 Mods | Supports GTA V v1.40 - v1.57"
-        onclick="sendBinPayload('vex0r_gta5.bin', 'GTA5 Mod Menu (VEX0R)')">
+      <button class="host-button vexor-mod-btn" style="color:#f0abfc;" data-description="GTA5 Mod Menu (Created by VEX0R) - 359 Mods | Supports GTA V v1.40 - v1.57" onclick="sendBinPayload('vex0r_gta5.bin', 'GTA5 Mod Menu (VEX0R)')">
         <b>GTA5 Mod Menu</b>
         <small style="color:#e9d5ff;">Created by VEX0R (v1.40–1.57)</small>
       </button>
     </div>
   </div>
 </div>
-
 <div class="content">
   <span class="yellow">Designed by :</span>&nbsp;
   <span class="hue">vex0r</span>
