@@ -119,7 +119,7 @@ button:hover {
   margin: 18px 0 14px;
 }
 
-.wobkot-row {
+.wobkot-row, .other-tools {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -130,41 +130,27 @@ button:hover {
   margin: 10px auto 24px;
 }
 
-.wobkot-row button {
-  width: 340px;
-  min-height: 110px;
-  font-size: 26px;
-}
-
-.wobkot-row button small {
-  display: block;
-  font-size: 15px;
-  margin-top: 6px;
-  font-weight: 600;
-}
-
-.other-tools {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 18px;
-  width: 100%;
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.other-tools button {
+.wobkot-row button, .other-tools button {
   width: 340px;
   min-height: 105px;
   font-size: 26px;
 }
 
-.other-tools button small {
+.wobkot-row button small, .other-tools button small {
   display: block;
   font-size: 15px;
   margin-top: 6px;
   font-weight: 600;
+}
+
+.vexor-mod-btn {
+  border: 1px solid rgba(192, 132, 252, 0.6) !important;
+  background: linear-gradient(135deg, rgba(88, 28, 135, 0.85), rgba(30, 27, 75, 0.9)) !important;
+}
+
+.vexor-mod-btn:hover {
+  border-color: #e879f9 !important;
+  box-shadow: 0 15px 35px rgba(192, 132, 252, 0.35) !important;
 }
 
 .content {
@@ -205,6 +191,36 @@ function showDate() {
   document.getElementById('clock').textContent = p(d.getHours()) + ':' + p(d.getMinutes());
 }
 
+// Dërgon skedarin .bin direkt në GoldHEN BinLoader Server (127.0.0.1:9090) nga shfletuesi i PS4-së
+function sendBinPayload(fileName, title) {
+  const statusEl = document.getElementById('msgs2');
+  statusEl.style.color = '#c084fc';
+  statusEl.textContent = 'Loading ' + title + '...';
+
+  fetch(fileName)
+    .then(response => {
+      if (!response.ok) throw new Error('Payload file not found');
+      return response.arrayBuffer();
+    })
+    .then(buffer => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', 'http://127.0.0.1:9090', true);
+      xhr.onload = function() {
+        statusEl.style.color = '#4ade80';
+        statusEl.textContent = title + ' Loaded! Return to GTA V & press R1 + Square';
+      };
+      xhr.onerror = function() {
+        statusEl.style.color = '#f87171';
+        statusEl.textContent = 'Error: Enable BinLoader Server (Port 9090) in GoldHEN Settings!';
+      };
+      xhr.send(buffer);
+    })
+    .catch(err => {
+      statusEl.style.color = '#f87171';
+      statusEl.textContent = 'Error: ' + err.message;
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   showDate();
   setInterval(showDate, 1000);
@@ -212,6 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('mouseover', (event) => {
     const item = event.target.closest('[data-description]');
     if (item) {
+      document.getElementById('msgs2').style.color = '#cbd5e1';
       document.getElementById('msgs2').textContent = item.dataset.description;
     }
   });
@@ -219,6 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('mouseout', (event) => {
     const item = event.target.closest('[data-description]');
     if (item && !item.contains(event.relatedTarget)) {
+      document.getElementById('msgs2').style.color = '#cbd5e1';
       document.getElementById('msgs2').textContent = 'PS4 Menu (5.05 - 14.05)';
     }
   });
@@ -254,9 +272,9 @@ document.addEventListener('DOMContentLoaded', () => {
           <small style="color:#fef08a">PS4: 14.04 GoldHEN</small>
         </button>
       </a>
-      <a  href="1405/cache.html" class="host-link" data-description="PS4 Host for 14.05 firmware">
+      <a href="1405/cache.html" class="host-link" data-description="PS4 Host for 14.05 firmware">
         <button class="host-button" style="color:#38bdf8">
-          <b></b>
+          <b>PS4 14.05 Host</b>
           <small style="color:#bae6fd">PS4: 14.05 GoldHEN</small>
         </button>
       </a>
@@ -276,6 +294,16 @@ document.addEventListener('DOMContentLoaded', () => {
           <small style="color:#ddd6fe;">PS4: 5.05–14.02 nexHEN</small>
         </button>
       </a>
+    </div>
+
+    <div class="section-title">GTA5 Mod Menu</div>
+    <div class="other-tools">
+      <button class="host-button vexor-mod-btn" style="color:#f0abfc;"
+        data-description="GTA5 Mod Menu (Created by VEX0R) - 359 Mods | Supports GTA V v1.40 - v1.57"
+        onclick="sendBinPayload('vex0r_gta5.bin', 'GTA5 Mod Menu (VEX0R)')">
+        <b>GTA5 Mod Menu</b>
+        <small style="color:#e9d5ff;">Created by VEX0R (v1.40–1.57)</small>
+      </button>
     </div>
   </div>
 </div>
