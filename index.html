@@ -158,17 +158,6 @@ button:hover, button:focus {
   font-weight: 600;
 }
 
-.vexor-mod-btn {
-  border: 1px solid rgba(192, 132, 252, 0.6) !important;
-  background: -webkit-linear-gradient(135deg, rgba(88, 28, 135, 0.92), rgba(30, 27, 75, 0.95)) !important;
-  background: linear-gradient(135deg, rgba(88, 28, 135, 0.92), rgba(30, 27, 75, 0.95)) !important;
-}
-
-.vexor-mod-btn:hover, .vexor-mod-btn:focus {
-  border-color: #e879f9 !important;
-  box-shadow: 0 15px 35px rgba(192, 132, 252, 0.35) !important;
-}
-
 .content {
   width: 90%;
   max-width: 900px;
@@ -219,50 +208,6 @@ function showDate() {
   var p = function(n) { return (n < 10 ? '0' : '') + n; };
   document.getElementById('date').textContent = p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear();
   document.getElementById('clock').textContent = p(d.getHours()) + ':' + p(d.getMinutes());
-}
-
-// Dërgon skedarin .bin direkt në GoldHEN BinLoader Server (127.0.0.1:9090) nga shfletuesi i PS4-së
-function sendBinPayload(fileName, title) {
-  var statusEl = document.getElementById('msgs2');
-  statusEl.style.color = '#c084fc';
-  statusEl.textContent = 'Loading ' + title + '...';
-
-  var getReq = new XMLHttpRequest();
-  getReq.open('GET', fileName, true);
-  getReq.responseType = 'arraybuffer';
-
-  getReq.onload = function() {
-    if (getReq.status === 200 || getReq.status === 0) {
-      var buffer = getReq.response;
-      if (!buffer || buffer.byteLength === 0) {
-        statusEl.style.color = '#f87171';
-        statusEl.textContent = 'Error: Payload file is empty!';
-        return;
-      }
-
-      var postReq = new XMLHttpRequest();
-      postReq.open('POST', 'http://127.0.0.1:9090', true);
-      postReq.onload = function() {
-        statusEl.style.color = '#4ade80';
-        statusEl.textContent = title + ' Loaded! Return to GTA V & press R1 + Square';
-      };
-      postReq.onerror = function() {
-        statusEl.style.color = '#f87171';
-        statusEl.textContent = 'Error: Enable BinLoader Server (Port 9090) in GoldHEN Settings!';
-      };
-      postReq.send(buffer);
-    } else {
-      statusEl.style.color = '#f87171';
-      statusEl.textContent = 'Error: Payload file not found (' + getReq.status + ')';
-    }
-  };
-
-  getReq.onerror = function() {
-    statusEl.style.color = '#f87171';
-    statusEl.textContent = 'Error: Could not load ' + fileName;
-  };
-
-  getReq.send();
 }
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -342,17 +287,9 @@ document.addEventListener('DOMContentLoaded', function() {
         </button>
       </a>
     </div>
-
-       <div class="section-title">GTA5 Mod Menu</div>
-    <div class="other-tools">
-      <button class="host-button vexor-mod-btn" style="color:#f0abfc;" data-description="GTA5 Mod Menu (Created by VEX0R) - 359 Mods | Supports GTA V v1.40 - v1.57" onclick="sendBinPayload('vex0r_gta5.bin', 'GTA5 Mod Menu (VEX0R)')">
-        <b>GTA5 Mod Menu</b>
-        <small style="color:#e9d5ff;">Created by VEX0R (v1.40–1.57)</small>
-      </button>
-    </div>
   </div>
 </div>
- 
+
 <div class="content">
   <span class="yellow">Designed by :</span>&nbsp;
   <span class="hue">vex0r</span>
