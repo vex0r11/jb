@@ -1,0 +1,318 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS4 Tools & Payloads</title>
+<style>
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 50px 24px 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #02040a;
+    background-image:
+        radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(139, 92, 246, 0.22) 0%, transparent 45%),
+        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+    color: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.page-title {
+    font-size: clamp(24px, 3.5vw, 32px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: linear-gradient(90deg, #e0f2fe, #38bdf8, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+#msgs2 {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto 22px;
+    padding: 14px 22px;
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(6, 10, 20, 0.95));
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    color: #38bdf8;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+}
+
+.section-title {
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-align: center;
+    margin: 26px 0 14px;
+}
+
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 960px;
+    gap: 14px;
+}
+
+button {
+    width: 285px;
+    min-height: 88px;
+    padding: 16px 20px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-top: 1px solid rgba(56, 189, 248, 0.55);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(6, 10, 20, 0.95));
+    backdrop-filter: blur(18px);
+    color: #f8fafc;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    transition: all 0.2s ease;
+}
+
+button:hover, button:focus {
+    transform: translateY(-3px);
+    border-color: #7dd3fc;
+    background: rgba(14, 165, 233, 0.18);
+    box-shadow: 0 18px 40px rgba(56, 189, 248, 0.25);
+    outline: none;
+}
+
+button small {
+    display: block;
+    font-size: 13px;
+    color: #94a3b8;
+    margin-top: 6px;
+    font-weight: 500;
+}
+
+.debug-btn { border-color: rgba(167, 139, 250, 0.4); border-top-color: rgba(167, 139, 250, 0.6); }
+.debug-btn:hover { border-color: #c084fc; background: rgba(139, 92, 246, 0.18); box-shadow: 0 18px 40px rgba(167, 139, 250, 0.25); }
+
+.fan-btn { border-color: rgba(251, 146, 60, 0.4); border-top-color: rgba(251, 146, 60, 0.6); }
+.fan-btn:hover { border-color: #fdba74; background: rgba(249, 115, 22, 0.18); box-shadow: 0 18px 40px rgba(251, 146, 60, 0.25); }
+
+.actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 36px;
+}
+
+.nav-btn {
+    width: 220px;
+    min-height: 52px;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-color: rgba(56, 189, 248, 0.45);
+    background: rgba(2, 132, 199, 0.2);
+    color: #e0f2fe;
+}
+
+footer {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(10, 15, 28, 0.85);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 10px 28px;
+    border-radius: 999px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
+    z-index: 20;
+}
+
+footer span {
+    color: #38bdf8;
+    font-weight: 900;
+    text-shadow: 0 0 16px rgba(56, 189, 248, 0.75);
+}
+</style>
+<script>
+// Provon me radhe portat e GoldHEN dhe vexHEN (9090 -> 9020 -> 9021)
+function sendToPorts(payload, toolName, ports, index) {
+  var msg = document.getElementById('msgs2');
+  if (index >= ports.length) {
+    msg.style.color = '#f87171';
+    msg.textContent = 'Error! Enable BinLoader Server in GoldHEN or vexHEN Settings first.';
+    return;
+  }
+
+  var currentPort = ports[index];
+  var sendReq = new XMLHttpRequest();
+  sendReq.open('POST', 'http://127.0.0.1:' + currentPort, true);
+
+  sendReq.onload = function() {
+    msg.style.color = '#4ade80';
+    msg.textContent = toolName + ' Loaded Successfully! (Port ' + currentPort + ')';
+  };
+
+  sendReq.onerror = function() {
+    sendToPorts(payload, toolName, ports, index + 1);
+  };
+
+  sendReq.send(payload);
+}
+
+function loadBin(filePath, toolName) {
+  var msg = document.getElementById('msgs2');
+  msg.style.color = '#facc15';
+  msg.textContent = 'Loading ' + toolName + '...';
+
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', filePath, true);
+  xhr.responseType = 'arraybuffer';
+
+  xhr.onload = function() {
+    if (xhr.status === 200 || xhr.status === 0) {
+      sendToPorts(xhr.response, toolName, [9090, 9020, 9021], 0);
+    } else {
+      msg.style.color = '#f87171';
+      msg.textContent = 'File not found: ' + filePath;
+    }
+  };
+  xhr.send();
+}
+</script>
+</head>
+<body>
+
+<h1 class="page-title">PS4 Tools &amp; Payloads</h1>
+<div id="msgs2">Select a payload (Enable GoldHEN / vexHEN BinLoader Server first)</div>
+
+<div class="section-title">Tools &amp; Utilities</div>
+<div class="grid">
+  <button onclick="loadBin('payloads/elfldr.bin', 'ELF Loader')" style="color:#4ade80">
+    ELF Loader
+    <small>Load .ELF payloads on PS4</small>
+  </button>
+
+  <button onclick="loadBin('payloads/ps4-ftp.bin', 'FTP Server')" style="color:#4ade80">
+    FTP Server
+    <small>Access PS4 files via PC</small>
+  </button>
+
+  <button onclick="loadBin('payloads/ps4-disable-updates.bin', 'Disable Updates')" style="color:#38bdf8">
+    Disable Updates
+    <small>Block Sony firmware updates</small>
+  </button>
+
+  <button onclick="loadBin('payloads/ps4-enable-updates.bin', 'Enable Updates')" style="color:#38bdf8">
+    Enable Updates
+    <small>Re-enable system updates</small>
+  </button>
+
+  <button onclick="loadBin('payloads/ps4-app2usb.bin', 'App2USB')" style="color:#facc15">
+    App2USB
+    <small>Move games to external USB</small>
+  </button>
+
+  <button onclick="loadBin('payloads/ps4-history-blocker.bin', 'History Blocker')" style="color:#38bdf8">
+    History Blocker
+    <small>Disable browser last-page history</small>
+  </button>
+</div>
+
+<div class="section-title">Backup &amp; Dumping</div>
+<div class="grid">
+  <button onclick="loadBin('payloads/ps4-backup.bin', 'DB Backup')" style="color:#38bdf8">
+    DB Backup
+    <small>Backup database &amp; saves to USB</small>
+  </button>
+
+  <button onclick="loadBin('payloads/db-rebuilder-v0.2.bin', 'DB Rebuilder')" style="color:#38bdf8">
+    DB Rebuilder
+    <small>Restore missing FPKG games</small>
+  </button>
+
+  <button onclick="loadBin('payloads/ps4-app-dumper.bin', 'App Dumper')" style="color:#facc15">
+    App Dumper
+    <small>Dump PS4 games &amp; updates to USB</small>
+  </button>
+
+  <button onclick="loadBin('payloads/ps4-kernel-dumper.bin', 'Kernel Dumper')" style="color:#facc15">
+    Kernel Dumper
+    <small>Dump PS4 kernel to USB</small>
+  </button>
+
+  <button onclick="loadBin('payloads/ps4-pup-decrypt.bin', 'PUP Decrypt')" style="color:#facc15">
+    PUP Decrypt
+    <small>Decrypt PS4 update files to USB</small>
+  </button>
+</div>
+
+<div class="section-title">Debug</div>
+<div class="grid">
+  <button class="debug-btn" onclick="loadBin('payloads/ps4debug-ng_v1.3.5_release_2026-12-19.bin', 'ps4debug-ng v1.3.5')" style="color:#a78bfa">
+    ps4debug-ng
+    <small>Debugger &amp; Save Mounter</small>
+  </button>
+
+  <button class="debug-btn" onclick="loadBin('payloads/ps4-disable-aslr.bin', 'Disable ASLR')" style="color:#a78bfa">
+    Disable ASLR
+    <small>Disable memory randomization</small>
+  </button>
+</div>
+
+<div class="section-title">Fan Control</div>
+<div class="grid">
+  <button class="fan-btn" onclick="loadBin('payloads/ps4-fan-threshold70.bin', 'Fan Threshold 70°C')" style="color:#4ade80">
+    Fan 70°C
+    <small>Set target temp to 70°C</small>
+  </button>
+
+  <button class="fan-btn" onclick="loadBin('payloads/ps4-fan-threshold80.bin', 'Fan Threshold 80°C')" style="color:#facc15">
+    Fan 80°C
+    <small>Set target temp to 80°C</small>
+  </button>
+
+  <button class="fan-btn" onclick="loadBin('payloads/ps4-fan-threshold85.bin', 'Fan Threshold 85°C')" style="color:#fb923c">
+    Fan 85°C
+    <small>Set target temp to 85°C</small>
+  </button>
+</div>
+
+<div class="actions-row">
+  <a href="index.html"><button class="nav-btn">Back to Home</button></a>
+  <a href="cache.html?update=1"><button class="nav-btn" style="border-color:rgba(167,139,250,0.45);color:#ddd6fe;">Update Cache</button></a>
+</div>
+
+<footer>Designed by <span>vex0r</span></footer>
+
+</body>
+</html>
+

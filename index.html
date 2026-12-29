@@ -1,0 +1,335 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS4 (5.05 - 14.05) Host</title>
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  padding: 80px 24px 32px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-align-items: center;
+  align-items: center;
+  background-color: #030712;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(56, 189, 248, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 80% 90%, rgba(139, 92, 246, 0.18) 0%, transparent 45%);
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+#clock, #date {
+  position: fixed;
+  top: 20px;
+  background: rgba(15, 23, 42, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 15px;
+  color: #38bdf8;
+  z-index: 20;
+}
+#date { left: 24px; }
+#clock { right: 24px; }
+
+.page-title {
+  font-size: 28px;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #38bdf8;
+  background: -webkit-linear-gradient(left, #e0f2fe, #38bdf8, #c084fc);
+  background: linear-gradient(90deg, #e0f2fe, #38bdf8, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+#msgs2 {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 24px;
+  padding: 10px 20px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  color: #cbd5e1;
+  min-height: 42px;
+}
+
+button {
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 16px;
+  min-height: 54px;
+  text-align: center;
+  padding: 14px 22px;
+  margin: 8px;
+  background: rgba(15, 23, 42, 0.92);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  -webkit-transition: all 0.25s ease;
+  transition: all 0.25s ease;
+}
+
+button:hover, button:focus {
+  -webkit-transform: translateY(-3px);
+  transform: translateY(-3px);
+  border-color: #38bdf8;
+  background: rgba(30, 41, 59, 0.98);
+  box-shadow: 0 15px 35px rgba(56, 189, 248, 0.25);
+  outline: none;
+}
+
+.host-link {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.ps4-interface {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.host-menu {
+  text-align: center;
+  width: 100%;
+}
+
+.section-title {
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 18px 0 14px;
+}
+
+.wobkot-row, .other-tools {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-justify-content: center;
+  justify-content: center;
+  -webkit-align-items: center;
+  align-items: center;
+  width: 100%;
+  max-width: 900px;
+  margin: 10px auto 24px;
+}
+
+.wobkot-row button, .other-tools button {
+  width: 340px;
+  min-height: 105px;
+  margin: 8px;
+  font-size: 26px;
+}
+
+.wobkot-row button small, .other-tools button small {
+  display: block;
+  font-size: 15px;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.tools-btn {
+  width: 700px !important;
+  max-width: 92vw;
+  min-height: 95px !important;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(139, 92, 246, 0.2)) !important;
+  border: 1px solid rgba(56, 189, 248, 0.5) !important;
+}
+
+.content {
+  width: 90%;
+  max-width: 900px;
+  margin: 40px auto 0;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  color: #cbd5e1;
+  font-size: 15px;
+  text-align: center;
+  border-radius: 999px;
+  padding: 14px 24px;
+}
+
+.yellow {
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.hue {
+  color: #38bdf8;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+@media (max-width: 650px) {
+  #date, #clock { font-size: 13px; padding: 6px 12px; }
+  .page-title { font-size: 20px; }
+  .wobkot-row button, .other-tools button, .tools-btn { width: 100% !important; }
+}
+</style>
+<script>
+var defaultStatusMsg = 'PS4 Menu (5.05 - 14.05)';
+
+function detectPS4Firmware() {
+  var ua = navigator.userAgent || '';
+  var match = ua.match(/PlayStation 4\/([0-9]+\.[0-9]+)/i);
+  if (match && match[1]) {
+    defaultStatusMsg = 'PS4 Firmware Detected: ' + match[1] + ' | Ready';
+  }
+  var statusEl = document.getElementById('msgs2');
+  if (statusEl) {
+    statusEl.textContent = defaultStatusMsg;
+  }
+}
+
+function showDate() {
+  var d = new Date();
+  var p = function(n) { return (n < 10 ? '0' : '') + n; };
+  document.getElementById('date').textContent = p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear();
+  document.getElementById('clock').textContent = p(d.getHours()) + ':' + p(d.getMinutes());
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  detectPS4Firmware();
+  showDate();
+  setInterval(showDate, 1000);
+
+  document.addEventListener('mouseover', function(event) {
+    var item = event.target.closest ? event.target.closest('[data-description]') : null;
+    if (item) {
+      var statusEl = document.getElementById('msgs2');
+      statusEl.style.color = '#cbd5e1';
+      statusEl.textContent = item.getAttribute('data-description');
+    }
+  });
+
+  document.addEventListener('mouseout', function(event) {
+    var item = event.target.closest ? event.target.closest('[data-description]') : null;
+    if (item && !item.contains(event.relatedTarget)) {
+      var statusEl = document.getElementById('msgs2');
+      statusEl.style.color = '#cbd5e1';
+      statusEl.textContent = defaultStatusMsg;
+    }
+  });
+});
+</script>
+</head>
+<body>
+<span id="date"></span>
+<span id="clock"></span>
+
+<h1 class="page-title">PS4 (5.05 - 14.05) Host</h1>
+<div id="msgs2">PS4 Menu (5.05 - 14.05)</div>
+
+<div id="ps4-interface" class="ps4-interface">
+  <div id="main-menu" class="host-menu">
+    <div class="section-title">Multi-Firmware Exploits (5.05 - 14.05)</div>
+    <div class="wobkot-row">
+      <a href="wobkot/index.html" class="host-link" data-description="Wobkot PS4 Host for 5.05 - 14.02 firmware">
+        <button class="host-button" style="color:#4ade80">
+          <b>Wobkot</b>
+          <small style="color:#bbf7d0">PS4: 9.00–14.02 GoldHEN</small>
+        </button>
+      </a>
+      <a href="wobkotn/index.html" class="host-link" data-description="Wobkotn PS4 Host for 5.05 - 14.02 firmware">
+        <button class="host-button" style="color:#a78bfa">
+          <b>Wobkotn</b>
+          <small style="color:#ddd6fe">PS4: 9.00–14.02 nexHEN</small>
+        </button>
+      </a>
+      <a href="wobkotv/index.html" class="host-link" data-description="Wobkotv PS4 Host for 5.05 - 14.02 firmware (vexHEN)">
+        <button class="host-button" style="color:#f472b6">
+          <b>Wobkotv</b>
+          <small style="color:#fbcfe8">PS4: 9.00–14.02 vexHEN</small>
+        </button>
+      </a>
+      <a href="1404/index.html" class="host-link" data-description="Afterglow-AfUnix PS4 Host for 14.04 firmware">
+        <button class="host-button" style="color:#facc15">
+          <b>Afterglow-AfUnix</b>
+          <small style="color:#fef08a">PS4: 14.04 GoldHEN</small>
+        </button>
+      </a>
+      <a href="1404v/index.html" class="host-link" data-description="Afterglow-AfUnix PS4 Host for 14.04 firmware (vexHEN)">
+        <button class="host-button" style="color:#f472b6">
+          <b>Afterglow-AfUnix (v)</b>
+          <small style="color:#fbcfe8">PS4: 14.04 vexHEN</small>
+        </button>
+      </a>
+      <a href="1405/cache.html" class="host-link" data-description="PS4 Host for 14.05 firmware">
+        <button class="host-button" style="color:#38bdf8">
+          <b>PS4 14.05 Host</b>
+          <small style="color:#bae6fd">PS4: 14.05 GoldHEN</small>
+        </button>
+      </a>
+    </div>
+
+    <div class="section-title">Auto Exploit (5.05 - 14.02)</div>
+    <div class="other-tools">
+      <a href="g2all/index.html" class="host-link" data-description="Auto Exploit GoldHEN PS4 5.05 - 14.02 FW Pro">
+        <button class="host-button" style="color:#facc15;">
+          <b>G2AllPro</b>
+          <small style="color:#fef08a;">PS4: 5.05–14.02 GoldHEN</small>
+        </button>
+      </a>
+      <a href="n2all/index.html" class="host-link" data-description="Auto Exploit nexHEN PS4 5.05 - 14.02 FW Pro">
+        <button class="host-button" style="color:#a78bfa;">
+          <b>N2AllPro</b>
+          <small style="color:#ddd6fe;">PS4: 5.05–14.02 nexHEN</small>
+        </button>
+      </a>
+      <a href="v2all/index.html" class="host-link" data-description="Auto Exploit vexHEN PS4 5.05 - 14.02 FW Pro">
+        <button class="host-button" style="color:#f472b6;">
+          <b>V2AllPro</b>
+          <small style="color:#fbcfe8;">PS4: 5.05–14.02 vexHEN</small>
+        </button>
+      </a>
+    </div>
+
+    <div class="section-title">Payloads &amp; Utilities</div>
+    <div class="other-tools">
+      <a href="cache.html" class="host-link" data-description="Open PS4 Tools & Payloads (.BIN) Menu">
+        <button class="host-button tools-btn" style="color:#38bdf8;">
+          <b>PS4 Tools &amp; Payloads</b>
+          <small style="color:#e0f2fe;">FTP, Disable Updates, App2USB, Enable Updates &amp; more</small>
+        </button>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+  <span class="yellow">Designed by :</span>&nbsp;
+  <span class="hue">vex0r</span>
+</div>
+</body>
+</html>

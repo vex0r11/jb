@@ -1,0 +1,26 @@
+CACHE MANIFEST
+# v1.4
+
+CACHE:
+index.html
+tools.html
+payloads/elfldr.bin
+payloads/ps4-ftp.bin
+payloads/ps4-disable-updates.bin
+payloads/ps4-enable-updates.bin
+payloads/ps4-app2usb.bin
+payloads/ps4-history-blocker.bin
+payloads/ps4-backup.bin
+payloads/db-rebuilder-v0.2.bin
+payloads/ps4-app-dumper.bin
+payloads/ps4-kernel-dumper.bin
+payloads/ps4-pup-decrypt.bin
+payloads/ps4debug-ng_v1.3.5_release_2026-12-19.bin
+payloads/ps4-disable-aslr.bin
+payloads/ps4-fan-threshold70.bin
+payloads/ps4-fan-threshold80.bin
+payloads/ps4-fan-threshold85.bin
+
+NETWORK:
+*
+
